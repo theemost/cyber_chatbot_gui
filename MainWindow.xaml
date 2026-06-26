@@ -1,0 +1,115 @@
+﻿<Window x:Class="cyber_chatbot_gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cyber_chatbot_gui"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" Background="#1E293B">
+    <Grid
+        x:Name="parent_grid">
+        <!--Start of parent grid-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <!--Title-->
+        <Grid  
+            x:Name="title_logo_grid">
+            <TextBlock  
+                Grid.Row="0"
+                x:Name="Title"
+                Text="Cybersecurity Awarness Chatbot"
+                FontWeight="Bold"
+                Foreground="White"
+                HorizontalAlignment="Center"
+                Margin="0, 10, 0, 0"
+                />
+
+            <!--Logo-->
+        </Grid>
+
+        <Grid  
+            x:Name="conversation_manager"
+            Visibility="Visible"
+            Grid.Row="1"
+            >
+            <!-- Conversation -->
+            <Border
+                CornerRadius="10"
+                Background="White"
+                Margin="0,20, 0, 20">
+
+                <ListView
+                    Name="chat"
+                    Height="300"
+                    FontSize="16"
+                    BorderThickness="0"
+                    Background="White"/>
+            </Border>
+
+        </Grid>
+        <Grid  
+            x:Name="task_manager"
+            Visibility="Hidden"
+            Grid.Row="1"
+            >
+            <!-- Conversation -->
+            <Border
+                CornerRadius="10"
+                Background="White"
+                Margin="0,20, 0, 20">
+
+                <ListView
+                    Name="task_chats"
+                    Height="300"
+                    FontSize="16"
+                    BorderThickness="0"
+                    Background="White"
+                    MouseDoubleClick="task_management"/>
+            </Border>
+
+        </Grid>
+
+        <!-- Input -->
+        <Grid
+            x:Name="user_input_grid"
+            Grid.Row="3"
+            Margin="10, 0, 10, 20">
+
+            <TextBox
+                Name="user_input"
+                Height="40"
+                Width="500"
+                FontSize="16"
+                VerticalContentAlignment="Center"
+                Margin="0, 0, 260,0"/>
+            <Button
+                Name="send_button"
+                Content="Send"
+                Height="40"
+                Width="100"
+                Margin="450, 0, 0, 0"
+                FontSize="16"
+                Background="#2563EB"
+                Foreground="White"
+                Click="send_message"/>
+            
+            <Button
+                Name="back_button"
+                Content="Tasks"
+                Height="40"
+                Width="100"
+                Margin="660, 0, 0, 0"
+                FontSize="16"
+                Background="#2563EB"
+                Foreground="White"
+                Click="manage_tasks"/>
+
+
+        </Grid>
+        </Grid>
+</Window>
